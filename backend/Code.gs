@@ -1,6 +1,6 @@
 /**
- * Tunnel de prospects : enregistre chaque demande dans Google Sheets, identifie les 20 premiers
- * admissibles à l'offre, envoie les courriels de confirmation et de relance.
+ * Inscriptions : enregistre chaque demande dans Google Sheets, envoie les courriels de
+ * confirmation et de relance.
  *
  * Installation : voir LISEZMOI.md (5 minutes). Ce script se colle dans Extensions > Apps Script
  * d'un Google Sheet vide, puis se déploie comme « application Web ».
@@ -9,20 +9,21 @@
 /* ================= RÉGLAGES ================= */
 const CONFIG = {
   SCHOOL_NAME: 'Ouanteur Academy',
-  TOTAL_SEATS: 20,              // nombre de places à -20 % (doit être identique à totalSeats dans index.html)
-  DISCOUNT: '20 %',
+  PRICE: '5 000 DA par mois',
+  FEES: '500 DA',               // frais d'inscription
+  SESSION: ['A1 : le vendredi à 18 h, premier cours le 1er janvier 2027', 'B1 : le samedi à 18 h, premier cours le 2 janvier 2027'],
+  DEADLINE: '31 décembre 2026', // date limite de paiement
+  SESSION_ENDS: '2026-12-31T23:59:59+01:00', // après cette date, les courriels ne citent plus ces groupes
   OWNER_EMAIL: 'ouanteur.academy@gmail.com', // reçoit une alerte à chaque nouveau prospect
   REPLY_TO: 'ouanteur.academy@gmail.com',    // adresse qui reçoit les réponses des prospects
   BOOKING_URL: '',              // lien de prise de rendez-vous (Calendly, Google Agenda…), facultatif
   SENDER_ADDRESS: '',           // adresse postale de l'école : exigée dans les courriels commerciaux au Canada (LCAP/CASL)
-  OFFER_DAYS: 7,                // durée pendant laquelle la place à -20 % est réservée
   FOLLOWUP_DAYS: [2, 5],        // relances envoyées 2 jours et 5 jours après la demande
   TIMEZONE: 'America/Toronto'
 };
 
 const SHEET_PROSPECTS = 'Prospects';
 const SHEET_DASH = 'Tableau de bord';
-const SHEET_TOP = '20 premiers';
 const ST_OK = 'Admissible';
 const ST_WAIT = "Liste d'attente";
 const COMMERCIAL = ['Nouveau', 'Contacté', 'Test de niveau planifié', 'Inscrit', 'Perdu', 'Désabonné'];
@@ -30,7 +31,7 @@ const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'unknown'];
 
 const HEADERS = ['ID', 'Date', 'Rang', 'Statut offre', 'Prénom', 'Nom', 'E-mail', 'Ville',
   'Source', 'Support', 'Campagne', 'Contenu', 'Mot-clé', 'GCLID', 'FBCLID', 'Page', 'Référent',
-  'Consentement', 'Relances envoyées', 'Statut commercial', 'Notes', 'Niveau'];
+  'Consentement', 'Relances envoyées', 'Statut commercial', 'Notes', 'Niveau', 'Téléphone'];
 const COL = {};
 HEADERS.forEach(function (h, i) { COL[h] = i + 1; });
 
@@ -40,7 +41,7 @@ function doGet(e) {
   const action = e && e.parameter && e.parameter.action;
   if (action === 'stats') {
     const s = stats_();
-    return json_({ ok: true, prises: s.admissibles, total: CONFIG.TOTAL_SEATS, demandes: s.demandes });
+    return json_({ ok: true, telephone: true, demandes: s.demandes });
   }
   return json_({ ok: true, service: 'prospects' });
 }
@@ -59,12 +60,15 @@ function doPost(e) {
     const prenom = clean_(p.prenom, 60), nom = clean_(p.nom, 60), ville = clean_(p.ville, 80);
     const email = clean_(p.email, 120).toLowerCase();
     const niveau = clean_(p.niveau, 40) || 'unknown';
+    const telephone = clean_(p.telephone, 25);
     if (!prenom || !nom || ville.length < 2) return json_({ ok: false, erreur: 'champs' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json_({ ok: false, erreur: 'email' });
     if (LEVELS.indexOf(niveau) === -1) return json_({ ok: false, erreur: 'niveau' });
     if (p.consent !== 'oui') return json_({ ok: false, erreur: 'consentement' });
 
     const sh = prospectsSheet_();
+    const enteteTel = sh.getRange(1, COL['Téléphone']);
+    if (enteteTel.getValue() !== 'Téléphone') enteteTel.setValue('Téléphone').setFontWeight('bold').setBackground('#0A1A2E').setFontColor('#FFFFFF');
     const last = sh.getLastRow();
     const n = Math.max(0, last - 1);
     const data = n ? sh.getRange(2, 1, n, HEADERS.length).getValues() : [];
@@ -72,17 +76,12 @@ function doPost(e) {
     // Doublon : même e-mail déjà enregistré -> on renvoie sa situation sans créer de ligne
     for (let i = 0; i < data.length; i++) {
       if (String(data[i][COL['E-mail'] - 1]).toLowerCase() === email) {
-        return json_({
-          ok: true, doublon: true,
-          rang: Number(data[i][COL['Rang'] - 1]),
-          admissible: data[i][COL['Statut offre'] - 1] === ST_OK,
-          prises: countStatut_(data, ST_OK)
-        });
+        // Ancien prospect qui revient : on complète son numéro s'il manquait
+        if (telephone && !data[i][COL['Téléphone'] - 1]) sh.getRange(i + 2, COL['Téléphone']).setValue("'" + telephone);
+        return json_({ ok: true, doublon: true });
       }
     }
 
-    const prises = countStatut_(data, ST_OK);
-    const admissible = prises < CONFIG.TOTAL_SEATS;
     let maxRang = 0;
     data.forEach(function (r) { const v = Number(r[COL['Rang'] - 1]); if (v > maxRang) maxRang = v; });
     const rang = maxRang + 1;
@@ -93,18 +92,19 @@ function doPost(e) {
     const id = Utilities.getUuid().slice(0, 8);
 
     const row = [
-      id, now, rang, admissible ? ST_OK : ST_WAIT, prenom, nom, email, ville,
+      id, now, rang, ST_OK, prenom, nom, email, ville,
       source, clean_(p.utm_medium, 80), clean_(p.utm_campaign, 120), clean_(p.utm_content, 120), clean_(p.utm_term, 120),
       gclid, fbclid, clean_(p.page, 120), clean_(p.referrer, 200),
-      'Oui, ' + dateFr_(now), 0, 'Nouveau', '', niveau === 'unknown' ? 'Je ne sais pas encore' : niveau
+      'Oui, ' + dateFr_(now), 0, 'Nouveau', '', niveau === 'unknown' ? 'Je ne sais pas encore' : niveau,
+      telephone ? "'" + telephone : ''                                // apostrophe : garde le 0 ou le + du début
     ];
     sh.appendRow(row.map(safeCell_));
 
-    const lead = { id: id, date: now, rang: rang, admissible: admissible, prenom: prenom, nom: nom, email: email, ville: ville, source: source };
+    const lead = { id: id, date: now, rang: rang, prenom: prenom, nom: nom, email: email, telephone: telephone, ville: ville, source: source };
     try { sendConfirmation_(lead); } catch (err) { console.error('Courriel de confirmation : ' + err); }
     try { notifyOwner_(lead, clean_(p.utm_campaign, 120)); } catch (err) { console.error('Alerte : ' + err); }
 
-    return json_({ ok: true, rang: rang, admissible: admissible, prises: prises + (admissible ? 1 : 0) });
+    return json_({ ok: true, rang: rang });
   } catch (err) {
     console.error(err);
     return json_({ ok: false, erreur: 'serveur' });
@@ -124,7 +124,7 @@ function envoyerRelances() {
   let envoyes = 0;
   for (let i = 0; i < data.length; i++) {
     const r = data[i];
-    if (r[COL['Statut offre'] - 1] !== ST_OK) continue;                 // relances réservées aux 20 admissibles
+    if (r[COL['Statut offre'] - 1] !== ST_OK) continue;                 // pas de relance aux anciens inscrits en liste d'attente
     if (r[COL['Statut commercial'] - 1] !== 'Nouveau') continue;       // dès que vous changez le statut, les relances s'arrêtent
     const sent = Number(r[COL['Relances envoyées'] - 1]) || 0;
     if (sent >= CONFIG.FOLLOWUP_DAYS.length) continue;
@@ -148,48 +148,39 @@ function envoyerRelances() {
 /* ================= COURRIELS ================= */
 
 function sendConfirmation_(lead) {
-  const limite = dateFr_(new Date(lead.date.getTime() + CONFIG.OFFER_DAYS * 86400000));
-  let subject, body;
-  if (lead.admissible) {
-    subject = 'Votre place est réservée : ' + CONFIG.DISCOUNT + ' de réduction';
-    body = para_('Bonjour ' + esc_(lead.prenom) + ',')
-      + para_('Bonne nouvelle : vous faites partie des <strong>' + CONFIG.TOTAL_SEATS + ' premiers inscrits</strong> à notre offre de lancement. '
-        + 'Votre rabais de <strong>' + CONFIG.DISCOUNT + '</strong> est réservé jusqu\'au <strong>' + limite + '</strong>.')
-      + para_('La suite est simple : nous échangeons quelques minutes pour comprendre votre objectif (test d\'allemand ou Ausbildung), évaluer votre niveau d\'allemand et choisir le bon cours.')
-      + nextStep_();
-  } else {
-    subject = 'Vous êtes sur la liste d\'attente';
-    body = para_('Bonjour ' + esc_(lead.prenom) + ',')
-      + para_('Merci pour votre intérêt. Les ' + CONFIG.TOTAL_SEATS + ' places à ' + CONFIG.DISCOUNT + ' sont déjà prises, mais votre nom est sur la <strong>liste d\'attente</strong>.')
-      + para_('Si l\'offre revient ou si une place se libère, vous serez parmi les premiers prévenus. Vous pouvez aussi répondre à ce courriel pour en savoir plus sur nos cours d\'allemand.');
-  }
-  mail_(lead.email, subject, body);
+  mail_(lead.email, 'Nous avons bien reçu votre demande d\'inscription',
+    para_('Bonjour ' + esc_(lead.prenom) + ',')
+    + para_('Merci pour votre intérêt pour nos cours d\'allemand en ligne. Votre demande d\'inscription est bien enregistrée.')
+    + infos_()
+    + para_('La suite : nous évaluons votre niveau, puis nous vous proposons un groupe. Votre place est confirmée dès la réception du paiement.')
+    + nextStep_());
 }
 
 function sendRelance_(lead, numero) {
-  const limite = dateFr_(new Date(lead.date.getTime() + CONFIG.OFFER_DAYS * 86400000));
-  let subject, body;
-  if (numero === 1) {
-    subject = lead.prenom + ', votre rabais de ' + CONFIG.DISCOUNT + ' vous attend';
-    body = para_('Bonjour ' + esc_(lead.prenom) + ',')
-      + para_('Votre place à <strong>' + CONFIG.DISCOUNT + ' de réduction</strong> est toujours réservée. Il ne reste qu\'à choisir un moment pour en discuter.')
-      + para_('Une question sur le déroulement des cours, les horaires, les tests d\'allemand ou l\'Ausbildung ? Répondez simplement à ce courriel.')
-      + nextStep_();
-  } else {
-    subject = 'Dernier rappel : votre place est réservée jusqu\'au ' + limite;
-    body = para_('Bonjour ' + esc_(lead.prenom) + ',')
-      + para_('Petit rappel : votre rabais de <strong>' + CONFIG.DISCOUNT + '</strong> expire le <strong>' + limite + '</strong>. Passé cette date, la place retourne à la liste d\'attente.')
-      + nextStep_();
+  const premier = numero === 1;
+  mail_(lead.email, premier ? lead.prenom + ', où en est votre projet d\'apprendre l\'allemand ?' : 'Dernier rappel : votre inscription aux cours d\'allemand',
+    para_('Bonjour ' + esc_(lead.prenom) + ',')
+    + para_(premier
+      ? 'Vous avez demandé à vous inscrire à nos cours d\'allemand en ligne. Une question sur le déroulement, les horaires ou les tests d\'allemand ? Répondez simplement à ce courriel.'
+      : 'Votre inscription n\'est pas encore finalisée. Si vous souhaitez toujours suivre nos cours, il suffit de nous répondre.')
+    + infos_() + nextStep_());
+}
+
+/** Tarif, et prochains groupes tant que la date limite n'est pas passée. */
+function infos_() {
+  let html = para_('<strong>Tarif :</strong> ' + CONFIG.PRICE + ', plus ' + CONFIG.FEES + ' de frais d\'inscription. Une séance de 3 h par semaine sur Zoom.');
+  if (Date.now() <= Date.parse(CONFIG.SESSION_ENDS)) {
+    html += para_('<strong>Prochains groupes :</strong><br>' + CONFIG.SESSION.map(esc_).join('<br>') + '<br>Date limite de paiement : <strong>' + CONFIG.DEADLINE + '</strong>.');
   }
-  mail_(lead.email, subject, body);
+  return html;
 }
 
 function notifyOwner_(lead, campagne) {
   if (!CONFIG.OWNER_EMAIL) return;
   MailApp.sendEmail({
     to: CONFIG.OWNER_EMAIL,
-    subject: 'Nouveau prospect n° ' + lead.rang + ' (' + (lead.admissible ? ST_OK : ST_WAIT) + ')',
-    body: lead.prenom + ' ' + lead.nom + '\n' + lead.email + '\n' + lead.ville + '\nSource : ' + lead.source + (campagne ? ' / ' + campagne : '')
+    subject: 'Nouveau prospect n° ' + lead.rang + ' : ' + lead.prenom + ' ' + lead.nom,
+    body: lead.prenom + ' ' + lead.nom + '\n' + lead.email + '\nTél. : ' + (lead.telephone || 'non fourni') + '\n' + lead.ville + '\nSource : ' + lead.source + (campagne ? ' / ' + campagne : '')
   });
 }
 
@@ -226,7 +217,7 @@ function setup() {
     .setFontWeight('bold').setBackground('#0A1A2E').setFontColor('#FFFFFF');
   sh.setFrozenRows(1);
   sh.getRange(2, COL['Date'], 2000, 1).setNumberFormat('yyyy-mm-dd hh:mm');
-  const widths = { 'ID': 80, 'Date': 130, 'Rang': 55, 'Statut offre': 110, 'Prénom': 110, 'Nom': 110, 'E-mail': 220, 'Ville': 120, 'Statut commercial': 170, 'Notes': 260, 'Niveau': 130 };
+  const widths = { 'ID': 80, 'Date': 130, 'Rang': 55, 'Statut offre': 110, 'Prénom': 110, 'Nom': 110, 'E-mail': 220, 'Ville': 120, 'Statut commercial': 170, 'Notes': 260, 'Niveau': 130, 'Téléphone': 160 };
   Object.keys(widths).forEach(function (h) { sh.setColumnWidth(COL[h], widths[h]); });
   const valid = SpreadsheetApp.newDataValidation().requireValueInList(COMMERCIAL, true).setAllowInvalid(false).build();
   sh.getRange(2, COL['Statut commercial'], 2000, 1).setDataValidation(valid);
@@ -236,15 +227,6 @@ function setup() {
     .setRanges([sh.getRange(2, COL['Statut offre'], 2000, 1)]).build();
   sh.setConditionalFormatRules([ok, wait]);
 
-  // Les 20 premiers : liste filtrée automatiquement
-  const top = ss.getSheetByName(SHEET_TOP) || ss.insertSheet(SHEET_TOP);
-  top.clear();
-  top.getRange(1, 1, 1, 8).setValues([HEADERS.slice(0, 8)]).setFontWeight('bold').setBackground('#0C7C7A').setFontColor('#FFFFFF');
-  top.getRange('A2').setFormula('=IFERROR(FILTER(' + SHEET_PROSPECTS + '!A2:H' + sep + ' ' + SHEET_PROSPECTS + '!D2:D="' + ST_OK + '")' + sep + ' "")');
-  top.setFrozenRows(1);
-  top.getRange('B2:B').setNumberFormat('yyyy-mm-dd hh:mm');
-  top.setColumnWidth(7, 220);
-
   // Tableau de bord
   const d = ss.getSheetByName(SHEET_DASH) || ss.insertSheet(SHEET_DASH, 0);
   d.clear();
@@ -252,9 +234,9 @@ function setup() {
   d.getRange('A1').setValue('Campagne : suivi des prospects').setFontSize(16).setFontWeight('bold');
   const kpis = [
     ['Demandes reçues', '=COUNTA(' + P + 'A2:A)'],
-    ['Admissibles à l\'offre', '=COUNTIF(' + P + 'D2:D' + sep + '"' + ST_OK + '")'],
-    ['Places restantes', '=MAX(0' + sep + CONFIG.TOTAL_SEATS + '-B4)'],
-    ['Liste d\'attente', '=COUNTIF(' + P + 'D2:D' + sep + '"' + ST_WAIT + '")'],
+    ['Demandes actives', '=COUNTIF(' + P + 'D2:D' + sep + '"' + ST_OK + '")'],
+    ['Contactés', '=COUNTIF(' + P + 'T2:T' + sep + '"Contacté")'],
+    ['Ancienne liste d\'attente', '=COUNTIF(' + P + 'D2:D' + sep + '"' + ST_WAIT + '")'],
     ['À contacter (Nouveau)', '=COUNTIF(' + P + 'T2:T' + sep + '"Nouveau")'],
     ['Inscrits', '=COUNTIF(' + P + 'T2:T' + sep + '"Inscrit")'],
     ['Taux d\'inscription', '=IFERROR(B8/B3' + sep + '0)']
@@ -301,14 +283,7 @@ function formulaSeparator_(ss) {
 function stats_() {
   const sh = prospectsSheet_();
   const n = Math.max(0, sh.getLastRow() - 1);
-  const data = n ? sh.getRange(2, 1, n, HEADERS.length).getValues() : [];
-  return { admissibles: Math.min(countStatut_(data, ST_OK), CONFIG.TOTAL_SEATS), demandes: data.length };
-}
-
-function countStatut_(data, statut) {
-  let c = 0;
-  data.forEach(function (r) { if (r[COL['Statut offre'] - 1] === statut) c++; });
-  return c;
+  return { demandes: n };
 }
 
 function clean_(v, max) {

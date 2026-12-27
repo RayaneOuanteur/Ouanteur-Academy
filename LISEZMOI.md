@@ -1,5 +1,7 @@
 # Ouanteur Academy : tunnel de prospects (mise en route ≈ 15 minutes)
 
+> **Mise à jour du 27 décembre 2026** : l'offre de -20 %, les 20 places et la liste d'attente sont retirées ; les passages ci-dessous qui en parlent ne s'appliquent plus. Le formulaire demande maintenant le téléphone (colonne « Téléphone », créée automatiquement). Pour une nouvelle session, changez les dates dans `site/index.html` (`sess`, `deadline`, `sessionEnds`) et dans `backend/Code.gs` (`SESSION`, `DEADLINE`, `SESSION_ENDS`).
+
 ## Contenu du dossier
 
 | Fichier | Rôle |

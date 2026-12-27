@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ouanteur Academy : cours d'allemand en ligne, -20 % pour les 20 premiers</title>
-<meta name="description" content="Cours d'allemand en ligne en direct pour préparer vos tests de langue et votre candidature en Ausbildung. 20 % de réduction pour les 20 premiers inscrits.">
-<meta property="og:title" content="Ouanteur Academy : cours d'allemand en ligne, -20 % pour les 20 premiers">
-<meta property="og:description" content="Préparez vos tests d'allemand et votre Ausbildung. Réservez votre place avant que les 20 soient prises.">
+<title>Ouanteur Academy : cours d'allemand en ligne, 5 000 DA par mois</title>
+<meta name="description" content="Cours d'allemand en ligne en direct pour préparer vos tests de langue et votre candidature en Ausbildung. 5 000 DA par mois, groupes de 12 élèves maximum.">
+<meta property="og:title" content="Ouanteur Academy : cours d'allemand en ligne, 5 000 DA par mois">
+<meta property="og:description" content="Cours d'allemand en ligne en direct pour préparer vos tests de langue et votre candidature en Ausbildung. 5 000 DA par mois, groupes de 12 élèves maximum.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0A1A2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +85,7 @@ form{margin-top:18px;display:grid;gap:14px}
 .row2{display:grid;gap:14px}
 .field{display:grid;gap:6px;min-width:0}
 label,.label{font-weight:600;font-size:.92rem}
-input[type=text],input[type=email],select{width:100%;font:inherit;font-size:1.02rem;color:var(--ink);background:var(--white);border:1.5px solid #B9C6D6;border-radius:12px;padding:13px 14px;min-height:50px}
+input[type=text],input[type=email],input[type="tel"],select{width:100%;font:inherit;font-size:1.02rem;color:var(--ink);background:var(--white);border:1.5px solid #B9C6D6;border-radius:12px;padding:13px 14px;min-height:50px}
 input::placeholder{color:#8798AE}
 input:hover,select:hover{border-color:#8FA2BA}
 input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(12,124,122,.18)}
@@ -94,7 +94,7 @@ input[aria-invalid=true]{border-color:var(--err);box-shadow:0 0 0 4px rgba(179,3
 .err:empty{display:none}
 .consent{font-weight:400;display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:.86rem;color:var(--ink-soft)}
 .consent input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--teal)}
-.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cta{font:inherit;font-weight:800;font-size:1.08rem;font-family:var(--font-display);cursor:pointer;border:0;border-radius:14px;min-height:56px;padding:14px 20px;
   background:var(--sun);color:var(--sun-ink);box-shadow:0 5px 0 var(--sun-deep);transition:transform .08s,box-shadow .08s;width:100%}
 .cta:hover{transform:translateY(1px);box-shadow:0 4px 0 var(--sun-deep)}
@@ -169,6 +169,12 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{line-height:1.3}
 html[lang=ar] .eyebrow,html[lang=ar] .kicker{font-size:.92rem}
 html[lang=ar] body{line-height:1.75}
 .greets{direction:ltr}
+.offer{margin:22px 0 0;padding:16px 18px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.07);max-width:560px}
+.offer p,.offer ul,.offer h2{margin:0}
+.offer .price{font-size:1.15rem}
+.offer h2{font-size:1rem;margin-top:12px}
+.offer ul{padding-inline-start:20px;margin-top:4px}
+.offer .deadline{margin-top:8px;font-weight:700}
 html[dir=rtl] .greets{justify-content:flex-end}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -189,7 +195,7 @@ html[dir=rtl] .greets{justify-content:flex-end}
         <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
         <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">ع</button>
       </div>
-      <a class="top-cta" href="#inscription" data-i18n="topCta">Réserver ma place</a>
+      <a class="top-cta" href="#inscription" data-i18n="topCta">Je m'inscris</a>
     </div>
   </div>
 </header>
@@ -198,9 +204,13 @@ html[dir=rtl] .greets{justify-content:flex-end}
 <section class="hero" aria-labelledby="titre">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow" data-i18n="eyebrow">Offre de lancement · allemand en ligne</span>
-      <h1 id="titre" data-i18n-html="h1">Préparez vos tests d'allemand et votre Ausbildung. <span class="hl">–20&nbsp;%</span> pour les 20&nbsp;premiers inscrits.</h1>
-      <p class="lead" data-i18n="lead">Des cours d'allemand en direct, depuis chez vous, pour vous préparer aux tests de langue et à votre candidature en Ausbildung. Laissez vos coordonnées pour réserver votre place avant que les 20 soient prises.</p>
+      <span class="eyebrow" data-i18n="eyebrow">Session hiver 2027 · allemand en ligne</span>
+      <h1 id="titre" data-i18n-html="h1">Préparez vos tests d'allemand et votre Ausbildung, <span class="hl">100&nbsp;% en ligne</span>.</h1>
+      <p class="lead" data-i18n="lead">Des cours d'allemand en direct, depuis chez vous : une séance de 3 h par semaine sur Zoom, en groupe de 12 élèves maximum.</p>
+      <div class="offer">
+        <p class="price" data-i18n-html="price"><strong>5&nbsp;000 DA par mois</strong> + 500 DA de frais d'inscription</p>
+        <div id="session" hidden><h2 data-i18n="sessTitle"></h2><ul id="sessList"></ul><p class="deadline" data-i18n="deadline"></p></div>
+      </div>
 
       <ul class="greets" aria-hidden="true">
         <li>Guten Tag</li><li>Hallo</li><li>Ich lerne Deutsch</li><li>Ausbildung</li>
@@ -209,8 +219,8 @@ html[dir=rtl] .greets{justify-content:flex-end}
 
     <div class="form-card" id="inscription">
       <div id="formView">
-        <h2 id="formTitle">Je réserve ma place</h2>
-        <p class="sub" id="formSub">Quelques champs, une minute. Remplir ce formulaire ne vous engage à rien.</p>
+        <h2 id="formTitle" data-i18n="formTitle">Je m'inscris</h2>
+        <p class="sub" id="formSub" data-i18n="formSub">Quelques champs, une minute. Remplir ce formulaire ne vous engage à rien.</p>
 
         <form id="leadForm" novalidate>
           <div class="row2">
@@ -229,6 +239,11 @@ html[dir=rtl] .greets{justify-content:flex-end}
             <label for="email" data-i18n="lEmail">Adresse e-mail</label>
             <input id="email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="vous@exemple.com" required aria-describedby="e-email">
             <div class="err" id="e-email" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="telephone" data-i18n="lTelephone">Numéro de téléphone</label>
+            <input id="telephone" name="telephone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+213 5 55 12 34 56" required aria-describedby="e-telephone">
+            <div class="err" id="e-telephone" role="alert"></div>
           </div>
           <div class="field">
             <label for="ville" data-i18n="lVille">Ville de résidence</label>
@@ -263,8 +278,8 @@ html[dir=rtl] .greets{justify-content:flex-end}
           <input type="hidden" name="page"><input type="hidden" name="referrer"><input type="hidden" name="langue" value="fr">
 
           <div class="form-msg" id="formMsg" role="alert"></div>
-          <button class="cta" id="submitBtn" type="submit">Je souhaite profiter de l'offre</button>
-          <p class="fine"><span data-i18n="fine">Vos informations servent uniquement à vous répondre au sujet de cette offre.</span> <a id="privacyLink" href="#" hidden data-i18n="privacy">Politique de confidentialité</a></p>
+          <button class="cta" id="submitBtn" type="submit">Je m'inscris</button>
+          <p class="fine"><span data-i18n="fine">Vos informations servent uniquement à vous répondre au sujet de votre inscription et de nos cours.</span> <a id="privacyLink" href="#" hidden data-i18n="privacy">Politique de confidentialité</a></p>
         </form>
       </div>
 
@@ -309,9 +324,9 @@ html[dir=rtl] .greets{justify-content:flex-end}
       <span class="kicker" data-i18n="stepsKicker">Comment ça marche</span>
       <h2 class="title" id="etapes" data-i18n="stepsTitle">De ce formulaire à votre premier cours</h2>
       <ol class="steps">
-        <li><div><h3 data-i18n="s1t">Vous réservez votre place</h3><p data-i18n="s1p">Vous remplissez le formulaire. Si vous êtes parmi les 20 premiers, votre rabais de 20 % est mis de côté pour vous.</p></div></li>
-        <li><div><h3 data-i18n="s2t">Vous recevez un e-mail</h3><p data-i18n="s2p">Il confirme votre place et vous explique la suite. Aucune carte de crédit n'est demandée à cette étape.</p></div></li>
-        <li><div><h3 data-i18n="s3t">On choisit le bon cours</h3><p data-i18n="s3p">Notre équipe vous contacte pour comprendre votre objectif (test d'allemand ou Ausbildung), évaluer votre niveau et finaliser l'inscription.</p></div></li>
+        <li><div><h3 data-i18n="s1t">Vous remplissez le formulaire</h3><p data-i18n="s1p">Vos coordonnées et votre niveau actuel, si vous le connaissez. Cela prend une minute.</p></div></li>
+        <li><div><h3 data-i18n="s2t">Vous recevez un e-mail</h3><p data-i18n="s2p">Il confirme que nous avons reçu votre demande et vous explique la suite. Aucun paiement n'est demandé à cette étape.</p></div></li>
+        <li><div><h3 data-i18n="s3t">Vous rejoignez votre groupe</h3><p data-i18n="s3p">Nous évaluons votre niveau, puis nous vous proposons un groupe. Votre place est confirmée dès la réception du paiement, et vous recevez le lien Zoom.</p></div></li>
       </ol>
     </div>
   </section>
@@ -323,12 +338,12 @@ html[dir=rtl] .greets{justify-content:flex-end}
     <h2 class="title" id="faq" data-i18n="faqTitle">Avant de vous inscrire</h2>
     <div class="faq">
       <details>
-        <summary data-i18n="q1">Comment les 20 places sont-elles attribuées ?</summary>
-        <p data-i18n="a1">Selon l'ordre d'arrivée des formulaires. Les 20 premières personnes obtiennent 20 % de réduction sur leur première inscription. Les suivantes sont placées sur une liste d'attente et sont prévenues si l'offre revient.</p>
+        <summary data-i18n="q1">Combien coûtent les cours ?</summary>
+        <p data-i18n="a1">5 000 DA par mois, plus 500 DA de frais d'inscription payés une seule fois. Le tarif comprend une séance de 3 h par semaine, et les livres et supports de cours sont fournis.</p>
       </details>
       <details>
         <summary data-i18n="q2">Est-ce que je m'engage en remplissant le formulaire ?</summary>
-        <p data-i18n="a2">Non. Vous réservez simplement votre place pour l'offre. L'inscription n'est finalisée qu'après un échange avec notre équipe, et vous restez libre de dire non.</p>
+        <p data-i18n="a2">Non. Votre inscription n'est finalisée qu'à la réception du paiement, et vous restez libre de dire non.</p>
       </details>
       <details>
         <summary data-i18n="q3">Quels cours proposez-vous ?</summary>
@@ -336,7 +351,7 @@ html[dir=rtl] .greets{justify-content:flex-end}
       </details>
       <details>
         <summary data-i18n="q4">Que faites-vous de mes informations ?</summary>
-        <p data-i18n="a4">Nous les utilisons uniquement pour vous répondre au sujet de cette offre et de nos cours. Chaque courriel contient une façon simple de vous désabonner.</p>
+        <p data-i18n="a4">Nous les utilisons uniquement pour vous répondre au sujet de votre inscription et de nos cours. Vous pouvez demander à ne plus être contacté(e) à tout moment.</p>
       </details>
     </div>
   </div>
@@ -344,15 +359,15 @@ html[dir=rtl] .greets{justify-content:flex-end}
 
 <section class="final">
   <div class="wrap">
-    <h2 id="finalTitle">Il reste des places ? Réservez la vôtre maintenant.</h2>
-    <a class="cta" href="#inscription" data-i18n="cta">Je souhaite profiter de l'offre</a>
+    <h2 id="finalTitle" data-i18n="finalDefault">Prêt à commencer l'allemand ?</h2>
+    <a class="cta" href="#inscription" data-i18n="cta">Je m'inscris</a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year"></span> <span data-school>Ouanteur Academy</span>. <span data-i18n="footer">Offre limitée aux 20 premières inscriptions, sur la première inscription seulement.</span></span>
+    <span>© <span id="year"></span> <span data-school>Ouanteur Academy</span>. <span data-i18n="footer">Cours d'allemand en ligne.</span></span>
     <span id="legalLine"></span>
   </div>
 </footer>
@@ -364,7 +379,7 @@ html[dir=rtl] .greets{justify-content:flex-end}
 const CONFIG = {
   schoolName: "Ouanteur Academy",         // nom affiché dans l'en-tête, le pied de page et les courriels
   endpoint: (typeof window !== "undefined" && window.GOOGLE_SHEET_ENDPOINT) ? window.GOOGLE_SHEET_ENDPOINT : "https://script.google.com/macros/s/AKfycbzjBiyQVTIkzOuD3sWGFGqPTF39283_gJ93spQsj381MDs0rr8sLftVKy_m1Gxu7LV-/exec",
-  totalSeats: 20,                         // doit être identique à TOTAL_SEATS dans backend/Code.gs
+  sessionEnds: "2027-01-02T18:00:00+01:00", // après cette date, le bloc « Prochains groupes » disparaît de la page
   showProgrammes: true,                   // afficher la liste des programmes sous les avantages
   privacyUrl: "",                         // lien vers votre politique de confidentialité (recommandé)
   legalLine: "",                          // ex. adresse postale de l'école
@@ -375,36 +390,37 @@ const CONFIG = {
 
 /* ============================================================
    TRADUCTIONS (français, anglais, arabe)
-   {n} = nombre, {total} = nombre total de places, {name} = prénom, {school} = nom de l'école
+   {school} = nom de l'école
    ============================================================ */
 const I18N = {
   fr: {
-    title: "Ouanteur Academy : cours d'allemand en ligne, -20 % pour les 20 premiers",
-    metaDesc: "Cours d'allemand en ligne en direct pour préparer vos tests de langue et votre candidature en Ausbildung. 20 % de réduction pour les 20 premiers inscrits.",
-    topCta: "Réserver ma place",
-    eyebrow: "Offre de lancement · allemand en ligne",
-    h1: "Préparez vos tests d'allemand et votre Ausbildung. <span class=\"hl\">–20&nbsp;%</span> pour les 20&nbsp;premiers inscrits.",
-    lead: "Des cours d'allemand en direct, depuis chez vous, pour vous préparer aux tests de langue et à votre candidature en Ausbildung. Laissez vos coordonnées pour réserver votre place avant que les 20 soient prises.",
-    finalDefault: "Réservez votre place pour profiter de l'offre.",
-    finalFull: "L'offre est complète. Rejoignez la liste d'attente.",
-    formTitle: "Je réserve ma place",
+    title: "Ouanteur Academy : cours d'allemand en ligne, 5 000 DA par mois",
+    metaDesc: "Cours d'allemand en ligne en direct pour préparer vos tests de langue et votre candidature en Ausbildung. 5 000 DA par mois, groupes de 12 élèves maximum.",
+    topCta: "Je m'inscris",
+    eyebrow: "Session hiver 2027 · allemand en ligne",
+    h1: "Préparez vos tests d'allemand et votre Ausbildung, <span class=\"hl\">100&nbsp;% en ligne</span>.",
+    lead: "Des cours d'allemand en direct, depuis chez vous : une séance de 3 h par semaine sur Zoom, en groupe de 12 élèves maximum.",
+    price: "<strong>5&nbsp;000 DA par mois</strong> + 500 DA de frais d'inscription",
+    sessTitle: "Prochains groupes",
+    sess: ["A1 : le vendredi à 18 h, dès le 1er janvier 2027", "B1 : le samedi à 18 h, dès le 2 janvier 2027"],
+    deadline: "Date limite de paiement : 31 décembre 2026",
+    finalDefault: "Prêt à commencer l'allemand ?",
+    formTitle: "Je m'inscris",
     formSub: "Quelques champs, une minute. Remplir ce formulaire ne vous engage à rien.",
-    waitTitle: "Rejoindre la liste d'attente",
-    waitSub: "Vous serez prévenu(e) si l'offre revient. Ce formulaire ne vous engage à rien.",
-    cta: "Je souhaite profiter de l'offre",
-    ctaWait: "Je rejoins la liste d'attente",
+    cta: "Je m'inscris",
     sending: "Envoi en cours…",
-    lPrenom: "Prénom", lNom: "Nom", lEmail: "Adresse e-mail", lVille: "Ville de résidence",
+    lPrenom: "Prénom", lNom: "Nom", lEmail: "Adresse e-mail", lTelephone: "Numéro de téléphone", lVille: "Ville de résidence",
     lNiveau: "Niveau d'allemand", niveauUnknown: "Je ne sais pas encore",
     emailPh: "vous@exemple.com",
-    consent: "J'accepte de recevoir des courriels de {school} au sujet de cette offre et de nos cours. Je peux me désabonner à tout moment.",
-    fine: "Vos informations servent uniquement à vous répondre au sujet de cette offre.",
+    consent: "J'accepte d'être contacté(e) par {school} par e-mail, téléphone ou WhatsApp au sujet de mon inscription et des cours. Je peux me désabonner à tout moment.",
+    fine: "Vos informations servent uniquement à vous répondre au sujet de votre inscription et de nos cours.",
     privacy: "Politique de confidentialité",
     ePrenom: "Entrez votre prénom.",
     eNom: "Entrez votre nom.",
     eEmail: "Entrez une adresse e-mail valide, par exemple vous@exemple.com.",
+    eTelephone: "Entrez un numéro de téléphone valide, par exemple +213 5 55 12 34 56.",
     eVille: "Entrez votre ville de résidence.",
-    eConsent: "Cochez la case pour recevoir notre réponse par courriel.",
+    eConsent: "Cochez la case pour que nous puissions vous répondre.",
     eSubmit: "Une erreur est survenue, votre demande n'a pas été enregistrée. Vérifiez votre connexion puis réessayez.",
     thanksTitle: "Merci pour votre confiance !",
     thanksText: "Votre demande a bien été reçue. Nous sommes ravis de vous accompagner dans votre projet d'apprendre l'allemand. À très bientôt par e-mail !",
@@ -422,52 +438,53 @@ const I18N = {
     programmes: ["Préparation aux tests d'allemand", "Préparation à l'Ausbildung"],
     stepsKicker: "Comment ça marche",
     stepsTitle: "De ce formulaire à votre premier cours",
-    s1t: "Vous réservez votre place",
-    s1p: "Vous remplissez le formulaire. Si vous êtes parmi les 20 premiers, votre rabais de 20 % est mis de côté pour vous.",
+    s1t: "Vous remplissez le formulaire",
+    s1p: "Vos coordonnées et votre niveau actuel, si vous le connaissez. Cela prend une minute.",
     s2t: "Vous recevez un e-mail",
-    s2p: "Il confirme votre place et vous explique la suite. Aucune carte de crédit n'est demandée à cette étape.",
-    s3t: "On choisit le bon cours",
-    s3p: "Notre équipe vous contacte pour comprendre votre objectif (test d'allemand ou Ausbildung), évaluer votre niveau et finaliser l'inscription.",
+    s2p: "Il confirme que nous avons reçu votre demande et vous explique la suite. Aucun paiement n'est demandé à cette étape.",
+    s3t: "Vous rejoignez votre groupe",
+    s3p: "Nous évaluons votre niveau, puis nous vous proposons un groupe. Votre place est confirmée dès la réception du paiement, et vous recevez le lien Zoom.",
     faqKicker: "Questions fréquentes",
     faqTitle: "Avant de vous inscrire",
-    q1: "Comment les 20 places sont-elles attribuées ?",
-    a1: "Selon l'ordre d'arrivée des formulaires. Les 20 premières personnes obtiennent 20 % de réduction sur leur première inscription. Les suivantes sont placées sur une liste d'attente et sont prévenues si l'offre revient.",
+    q1: "Combien coûtent les cours ?",
+    a1: "5 000 DA par mois, plus 500 DA de frais d'inscription payés une seule fois. Le tarif comprend une séance de 3 h par semaine, et les livres et supports de cours sont fournis.",
     q2: "Est-ce que je m'engage en remplissant le formulaire ?",
-    a2: "Non. Vous réservez simplement votre place pour l'offre. L'inscription n'est finalisée qu'après un échange avec notre équipe, et vous restez libre de dire non.",
+    a2: "Non. Votre inscription n'est finalisée qu'à la réception du paiement, et vous restez libre de dire non.",
     q3: "Quels cours proposez-vous ?",
     a3: "Pour le moment, Ouanteur Academy se consacre à l'allemand, en ligne : préparation aux tests d'allemand et à la candidature en Ausbildung. Notre équipe vous guide vers le bon niveau lors de votre premier échange.",
     q4: "Que faites-vous de mes informations ?",
-    a4: "Nous les utilisons uniquement pour vous répondre au sujet de cette offre et de nos cours. Chaque courriel contient une façon simple de vous désabonner.",
-    footer: "Offre limitée aux 20 premières inscriptions, sur la première inscription seulement."
+    a4: "Nous les utilisons uniquement pour vous répondre au sujet de votre inscription et de nos cours. Vous pouvez demander à ne plus être contacté(e) à tout moment.",
+    footer: "Cours d'allemand en ligne."
   },
 
   en: {
-    title: "Ouanteur Academy: online German classes, 20% off for the first 20",
-    metaDesc: "Live online German classes to prepare for your language tests and your Ausbildung application. 20% off for the first 20 sign-ups.",
-    topCta: "Book my spot",
-    eyebrow: "Launch offer · German online",
-    h1: "Prepare for your German tests and your Ausbildung. <span class=\"hl\">20%&nbsp;off</span> for the first 20&nbsp;sign-ups.",
-    lead: "Live German classes from home to prepare for language tests and your Ausbildung application. Leave your details to book your spot before all 20 are taken.",
-    finalDefault: "Reserve your place and take advantage of the offer.",
-    finalFull: "The offer is full. Join the waiting list.",
-    formTitle: "Book my spot",
+    title: "Ouanteur Academy: online German classes, 5,000 DA per month",
+    metaDesc: "Live online German classes to prepare for your language tests and your Ausbildung application. 5,000 DA per month, groups of 12 students at most.",
+    topCta: "Sign up",
+    eyebrow: "Winter 2027 session · German online",
+    h1: "Prepare for your German tests and your Ausbildung, <span class=\"hl\">100% online</span>.",
+    lead: "Live German classes from home: one 3-hour session a week on Zoom, in groups of 12 students at most.",
+    price: "<strong>5,000 DA per month</strong> + 500 DA registration fee",
+    sessTitle: "Next groups",
+    sess: ["A1: Fridays at 6 pm, from January 1, 2027", "B1: Saturdays at 6 pm, from January 2, 2027"],
+    deadline: "Payment deadline: December 31, 2026",
+    finalDefault: "Ready to start German?",
+    formTitle: "Sign up",
     formSub: "A few fields, one minute. Filling in this form doesn't commit you to anything.",
-    waitTitle: "Join the waiting list",
-    waitSub: "We'll let you know if the offer comes back. This form doesn't commit you to anything.",
-    cta: "I want this offer",
-    ctaWait: "Join the waiting list",
+    cta: "Sign up",
     sending: "Sending…",
-    lPrenom: "First name", lNom: "Last name", lEmail: "Email address", lVille: "City of residence",
+    lPrenom: "First name", lNom: "Last name", lEmail: "Email address", lTelephone: "Phone number", lVille: "City of residence",
     lNiveau: "German level", niveauUnknown: "I don't know yet",
     emailPh: "you@example.com",
-    consent: "I agree to receive emails from {school} about this offer and our classes. I can unsubscribe at any time.",
-    fine: "Your information is only used to reply to you about this offer.",
+    consent: "I agree to be contacted by {school} by email, phone or WhatsApp about my registration and the classes. I can unsubscribe at any time.",
+    fine: "Your information is only used to reply to you about your registration and our classes.",
     privacy: "Privacy policy",
     ePrenom: "Enter your first name.",
     eNom: "Enter your last name.",
     eEmail: "Enter a valid email address, for example you@example.com.",
+    eTelephone: "Enter a valid phone number, for example +213 5 55 12 34 56.",
     eVille: "Enter your city of residence.",
-    eConsent: "Tick the box so we can reply to you by email.",
+    eConsent: "Tick the box so we can reply to you.",
     eSubmit: "Something went wrong and your request was not saved. Check your connection and try again.",
     thanksTitle: "Thank you for getting in touch!",
     thanksText: "We've received your request and are delighted to support you on your journey to learning German. We look forward to speaking with you by email!",
@@ -485,52 +502,53 @@ const I18N = {
     programmes: ["German test preparation", "Ausbildung preparation"],
     stepsKicker: "How it works",
     stepsTitle: "From this form to your first class",
-    s1t: "You book your spot",
-    s1p: "You fill in the form. If you're among the first 20, your 20% discount is set aside for you.",
+    s1t: "You fill in the form",
+    s1p: "Your contact details and your current level, if you know it. It takes one minute.",
     s2t: "You receive an email",
-    s2p: "It confirms your spot and explains what happens next. No credit card is needed at this stage.",
-    s3t: "We choose the right class",
-    s3p: "Our team contacts you to understand your goal (German test or Ausbildung), assess your level and complete your enrolment.",
+    s2p: "It confirms that we received your request and explains what happens next. No payment is needed at this stage.",
+    s3t: "You join your group",
+    s3p: "We assess your level, then offer you a group. Your spot is confirmed once we receive your payment, and you get the Zoom link.",
     faqKicker: "Frequently asked questions",
     faqTitle: "Before you sign up",
-    q1: "How are the 20 spots allocated?",
-    a1: "On a first-come, first-served basis. The first 20 people get 20% off their first enrolment. Everyone after that goes on a waiting list and is notified if the offer comes back.",
+    q1: "How much do the classes cost?",
+    a1: "5,000 DA per month, plus a one-time 500 DA registration fee. This covers one 3-hour session a week, and books and course materials are provided.",
     q2: "Am I committing to anything by filling in the form?",
-    a2: "No. You're simply reserving your spot for the offer. Enrolment is only finalised after a conversation with our team, and you're free to say no.",
+    a2: "No. Your enrolment is only final once we receive your payment, and you're free to say no.",
     q3: "What classes do you offer?",
     a3: "For now, Ouanteur Academy focuses on German, online: preparation for German tests and for Ausbildung applications. Our team guides you to the right level during your first conversation.",
     q4: "What do you do with my information?",
-    a4: "We only use it to reply to you about this offer and our classes. Every email includes a simple way to unsubscribe.",
-    footer: "Offer limited to the first 20 sign-ups, on the first enrolment only."
+    a4: "We only use it to reply to you about your registration and our classes. You can ask us to stop contacting you at any time.",
+    footer: "Online German classes."
   },
 
   ar: {
-    title: "أكاديمية Ouanteur: دروس اللغة الألمانية عبر الإنترنت، خصم 20% لأول 20 مسجّلًا",
-    metaDesc: "دروس مباشرة في اللغة الألمانية عبر الإنترنت للتحضير لاختبارات اللغة ولملف الترشح للـ Ausbildung. خصم 20% لأول 20 مسجّلًا.",
-    topCta: "احجز مقعدي",
-    eyebrow: "عرض الإطلاق · الألمانية عبر الإنترنت",
-    h1: "حضّر لاختبارات اللغة الألمانية وللـ Ausbildung. <span class=\"hl\">خصم 20%</span> لأول 20 مسجّلًا.",
-    lead: "دروس مباشرة في اللغة الألمانية من منزلك، للتحضير لاختبارات اللغة ولملف ترشحك للـ Ausbildung. اترك معلوماتك لحجز مقعدك قبل أن تُحجز المقاعد العشرون.",
-    finalDefault: "احجز مقعدك للاستفادة من العرض.",
-    finalFull: "اكتمل العرض. انضم إلى قائمة الانتظار.",
-    formTitle: "أحجز مقعدي",
+    title: "أكاديمية Ouanteur: دروس اللغة الألمانية عبر الإنترنت، 5000 دج شهريًا",
+    metaDesc: "دروس مباشرة في اللغة الألمانية عبر الإنترنت للتحضير لاختبارات اللغة ولملف الترشح للـ Ausbildung. 5000 دج شهريًا، أفواج من 12 طالبًا كحد أقصى.",
+    topCta: "أسجّل الآن",
+    eyebrow: "دورة شتاء 2027 · الألمانية عبر الإنترنت",
+    h1: "حضّر لاختبارات اللغة الألمانية وللـ Ausbildung، <span class=\"hl\">100% عبر الإنترنت</span>.",
+    lead: "دروس مباشرة في اللغة الألمانية من منزلك: حصة واحدة من 3 ساعات في الأسبوع عبر Zoom، في أفواج من 12 طالبًا كحد أقصى.",
+    price: "<strong>5000 دج شهريًا</strong> + 500 دج رسوم التسجيل",
+    sessTitle: "الأفواج القادمة",
+    sess: ["A1: كل يوم جمعة على الساعة 18:00، ابتداءً من 1 جانفي 2027", "B1: كل يوم سبت على الساعة 18:00، ابتداءً من 2 جانفي 2027"],
+    deadline: "آخر أجل للدفع: 31 ديسمبر 2026",
+    finalDefault: "هل أنت مستعد لبدء تعلّم الألمانية؟",
+    formTitle: "أسجّل الآن",
     formSub: "بعض الخانات، دقيقة واحدة. ملء هذه الاستمارة لا يُلزمك بأي شيء.",
-    waitTitle: "الانضمام إلى قائمة الانتظار",
-    waitSub: "سنُعلمك إذا عاد العرض. هذه الاستمارة لا تُلزمك بأي شيء.",
-    cta: "أريد الاستفادة من العرض",
-    ctaWait: "أنضم إلى قائمة الانتظار",
+    cta: "أسجّل الآن",
     sending: "جارٍ الإرسال…",
-    lPrenom: "الاسم الشخصي", lNom: "اسم العائلة", lEmail: "البريد الإلكتروني", lVille: "مدينة الإقامة",
+    lPrenom: "الاسم الشخصي", lNom: "اسم العائلة", lEmail: "البريد الإلكتروني", lTelephone: "رقم الهاتف", lVille: "مدينة الإقامة",
     lNiveau: "مستوى اللغة الألمانية", niveauUnknown: "لا أعرف بعد",
     emailPh: "you@example.com",
-    consent: "أوافق على تلقي رسائل بريد إلكتروني من {school} بخصوص هذا العرض ودروسنا. يمكنني إلغاء الاشتراك في أي وقت.",
-    fine: "تُستخدم معلوماتك فقط للرد عليك بخصوص هذا العرض.",
+    consent: "أوافق على أن تتواصل معي {school} عبر البريد الإلكتروني أو الهاتف أو واتساب بخصوص تسجيلي والدروس. يمكنني إلغاء الاشتراك في أي وقت.",
+    fine: "تُستخدم معلوماتك فقط للرد عليك بخصوص تسجيلك ودروسنا.",
     privacy: "سياسة الخصوصية",
     ePrenom: "أدخل اسمك الشخصي.",
     eNom: "أدخل اسم عائلتك.",
     eEmail: "أدخل بريدًا إلكترونيًا صحيحًا، مثل you@example.com.",
+    eTelephone: "أدخل رقم هاتف صحيحًا، مثل ⁦+213 5 55 12 34 56⁩.",
     eVille: "أدخل مدينة إقامتك.",
-    eConsent: "ضع علامة في الخانة لنتمكن من الرد عليك عبر البريد الإلكتروني.",
+    eConsent: "ضع علامة في الخانة لنتمكن من الرد عليك.",
     eSubmit: "حدث خطأ ولم يتم تسجيل طلبك. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.",
     thanksTitle: "شكرًا لثقتك بنا!",
     thanksText: "وصلنا طلبك، ويسعدنا أن نرافقك في رحلتك لتعلّم الألمانية. سنتواصل معك قريبًا عبر البريد الإلكتروني!",
@@ -548,23 +566,23 @@ const I18N = {
     programmes: ["التحضير لاختبارات اللغة الألمانية", "التحضير للـ Ausbildung"],
     stepsKicker: "كيف يعمل ذلك",
     stepsTitle: "من هذه الاستمارة إلى درسك الأول",
-    s1t: "تحجز مقعدك",
-    s1p: "تملأ الاستمارة. إذا كنت من بين أول 20 مسجّلًا، يُحفظ لك خصم 20%.",
+    s1t: "تملأ الاستمارة",
+    s1p: "معلومات الاتصال ومستواك الحالي إن كنت تعرفه. يستغرق ذلك دقيقة واحدة.",
     s2t: "تتلقى رسالة بريد إلكتروني",
-    s2p: "تؤكد مقعدك وتشرح لك الخطوات التالية. لا تُطلب أي بطاقة بنكية في هذه المرحلة.",
-    s3t: "نختار الدرس المناسب",
-    s3p: "يتواصل معك فريقنا لفهم هدفك (اختبار اللغة الألمانية أو الـ Ausbildung)، وتقييم مستواك، وإتمام التسجيل.",
+    s2p: "تؤكد استلام طلبك وتشرح لك الخطوات التالية. لا يُطلب أي دفع في هذه المرحلة.",
+    s3t: "تنضم إلى فوجك",
+    s3p: "نقيّم مستواك ثم نقترح عليك فوجًا. يتأكد مقعدك عند استلام الدفع، وتتلقى رابط Zoom.",
     faqKicker: "أسئلة شائعة",
     faqTitle: "قبل التسجيل",
-    q1: "كيف تُمنح المقاعد العشرون؟",
-    a1: "حسب ترتيب وصول الاستمارات. يحصل أول 20 شخصًا على خصم 20% على تسجيلهم الأول. أما الباقون فيُوضعون في قائمة انتظار ويتم إعلامهم إذا عاد العرض.",
+    q1: "كم سعر الدروس؟",
+    a1: "5000 دج شهريًا، بالإضافة إلى 500 دج رسوم تسجيل تُدفع مرة واحدة. يشمل السعر حصة من 3 ساعات في الأسبوع، والكتب ووسائل الدروس متوفرة.",
     q2: "هل ألتزم بشيء عند ملء الاستمارة؟",
-    a2: "لا. أنت تحجز مقعدك في العرض فقط. لا يكتمل التسجيل إلا بعد محادثة مع فريقنا، ولك كامل الحرية في الرفض.",
+    a2: "لا. لا يكتمل تسجيلك إلا عند استلام الدفع، ولك كامل الحرية في الرفض.",
     q3: "ما الدروس التي تقدمونها؟",
     a3: "حاليًا، تتخصص أكاديمية Ouanteur في اللغة الألمانية عبر الإنترنت: التحضير لاختبارات اللغة الألمانية ولملف الترشح للـ Ausbildung. يرشدك فريقنا إلى المستوى المناسب خلال أول محادثة.",
     q4: "ماذا تفعلون بمعلوماتي؟",
-    a4: "نستخدمها فقط للرد عليك بخصوص هذا العرض ودروسنا. تتضمن كل رسالة طريقة بسيطة لإلغاء الاشتراك.",
-    footer: "عرض محدود لأول 20 تسجيلًا، على التسجيل الأول فقط."
+    a4: "نستخدمها فقط للرد عليك بخصوص تسجيلك ودروسنا. يمكنك أن تطلب عدم التواصل معك في أي وقت.",
+    footer: "دروس اللغة الألمانية عبر الإنترنت."
   }
 };
 const LANGS = Object.keys(I18N);
@@ -576,7 +594,7 @@ const TRACK_KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_
 const DEMO = !CONFIG.endpoint || CONFIG.endpoint.includes("PASTEZ") || CONFIG.endpoint.includes("script.google.com/macros/s/EXEMPLE");
 
 let lang = "fr";
-const state = { taken: null, full: false, result: null, prenom: "", sending: false };
+const state = { result: null, sending: false };
 
 function t(key, vars = {}){
   let v = I18N[lang][key] ?? I18N.fr[key] ?? key;
@@ -622,9 +640,9 @@ function setLang(next, save){
   } else box.hidden = true;
 
   /* textes dynamiques */
-  renderAvailability(state.taken);
-  if (!state.sending) $("#submitBtn").textContent = state.full ? t("ctaWait") : t("cta");
-  else $("#submitBtn").textContent = t("sending");
+  $("#session").hidden = Date.now() > Date.parse(CONFIG.sessionEnds);
+  $("#sessList").replaceChildren(...I18N[lang].sess.map(x => { const li = document.createElement("li"); li.textContent = x; return li; }));
+  $("#submitBtn").textContent = t(state.sending ? "sending" : "cta");
   fields.concat("consent").forEach(f => { if ($("#e-" + f).textContent) setErr(f, errMsg(f)); });
   if ($("#formMsg").textContent) $("#formMsg").textContent = t("eSubmit");
   if (state.result) renderDone();
@@ -673,49 +691,27 @@ function trackLead(){
   } catch (e) {}
 }
 
-/* ---------- Disponibilité de l'offre ---------- */
-function renderAvailability(taken){
-  const total = CONFIG.totalSeats;
-  if (typeof taken !== "number") {
-    state.full = false;
-    $("#formTitle").textContent = t("formTitle");
-    $("#formSub").textContent = t("formSub");
-    $("#finalTitle").textContent = t("finalDefault");
-    return;
-  }
-  state.taken = taken;
-  const tk = Math.max(0, Math.min(total, taken));
-  state.full = tk >= total;
-  if (!state.full) {
-    $("#formTitle").textContent = t("formTitle");
-    $("#formSub").textContent = t("formSub");
-    $("#finalTitle").textContent = t("finalDefault");
-  } else {
-    $("#formTitle").textContent = t("waitTitle");
-    $("#formSub").textContent = t("waitSub");
-    $("#finalTitle").textContent = t("finalFull");
-  }
-  if (!state.sending) $("#submitBtn").textContent = state.full ? t("ctaWait") : t("cta");
-}
-
-async function loadStats(){
-  if (DEMO) { renderAvailability(0); return; }
+/* ---------- Version du script Google ----------
+   Tant que l'ancien Code.gs est déployé, il ignore le champ téléphone :
+   on joint alors le numéro à la ville pour ne pas le perdre. */
+let phoneSupported = false;
+async function checkBackend(){
+  if (DEMO) return;
   const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 8000);
   try {
-    const statsUrl = CONFIG.endpoint + (CONFIG.endpoint.includes("?") ? "&" : "?") + "action=stats";
-    const res = await fetch(statsUrl, { signal: ctl.signal, cache: "no-store" });
-    const data = await res.json();
-    if (typeof data.prises !== "number") throw new Error("format");
-    renderAvailability(data.prises);
+    const url = CONFIG.endpoint + (CONFIG.endpoint.includes("?") ? "&" : "?") + "action=stats";
+    const data = await (await fetch(url, { signal: ctl.signal, cache: "no-store" })).json();
+    phoneSupported = data.telephone === true;
   } catch (e) {
-    console.error("Impossible de charger la disponibilité de l'offre.", e);
+    console.error("Script Google injoignable.", e);
   } finally { clearTimeout(timer); }
 }
 
 /* ---------- Validation et envoi ---------- */
-const fields = ["prenom","nom","email","ville"];
+const fields = ["prenom","nom","email","telephone","ville"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const ERR_KEYS = { prenom: "ePrenom", nom: "eNom", email: "eEmail", ville: "eVille", consent: "eConsent" };
+const phoneOk = v => { const d = v.replace(/\D/g, ""); return /^[+\d\s().\-]+$/.test(v) && d.length >= 8 && d.length <= 15; };
+const ERR_KEYS = { prenom: "ePrenom", nom: "eNom", email: "eEmail", telephone: "eTelephone", ville: "eVille", consent: "eConsent" };
 function errMsg(k){ return t(ERR_KEYS[k]); }
 function setErr(id, msg){
   const input = form.elements[id], box = $("#e-" + id);
@@ -729,6 +725,7 @@ function validate(){
     prenom: v("prenom").length < 1,
     nom: v("nom").length < 1,
     email: !EMAIL_RE.test(v("email")),
+    telephone: !phoneOk(v("telephone")),
     ville: v("ville").length < 2,
     consent: !form.elements.consent.checked
   };
@@ -748,7 +745,6 @@ function showDone(r){
   $("#formView").style.display = "none";
   const done = $("#doneView"); done.classList.add("on");
   renderDone();
-  if (typeof r.prises === "number") renderAvailability(r.prises);
   done.focus();
   done.scrollIntoView({ behavior: "smooth", block: "center" });
 }
@@ -765,14 +761,7 @@ form.addEventListener("submit", async e => {
   try {
     if (DEMO) {
       await new Promise(resolve => setTimeout(resolve, 450));
-      const result = {
-        ok: true,
-        admissible: true,
-        rang: (state.taken ?? 0) + 1,
-        prises: Math.min(CONFIG.totalSeats, (state.taken ?? 0) + 1),
-        doublon: false
-      };
-      state.taken = result.prises;
+      const result = { ok: true, doublon: false };
       if (!result.doublon) trackLead();
       state.sending = false;
       showDone(result);
@@ -782,6 +771,7 @@ form.addEventListener("submit", async e => {
     const body = new URLSearchParams(new FormData(form));
     body.set("consent", "oui");
     body.set("langue", lang);
+    if (!phoneSupported) body.set("ville", body.get("ville").trim().slice(0, 45) + " (tél. " + body.get("telephone").trim() + ")");
     const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 20000);
     const res = await fetch(CONFIG.endpoint, { method: "POST", body, signal: ctl.signal });
     clearTimeout(timer);
@@ -793,13 +783,13 @@ form.addEventListener("submit", async e => {
   } catch (err) {
     state.sending = false;
     $("#formMsg").textContent = t("eSubmit");
-    btn.disabled = false; btn.textContent = state.full ? t("ctaWait") : t("cta");
+    btn.disabled = false; btn.textContent = t("cta");
   }
 });
 
 /* ---------- Démarrage ---------- */
 setLang(pickInitialLang(), false);
-loadStats();
+checkBackend();
 </script>
 </body>
 </html>
